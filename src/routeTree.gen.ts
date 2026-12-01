@@ -10,33 +10,245 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ApplicationsRouteImport } from './routes/applications'
+import { Route as CompaniesRouteImport } from './routes/companies'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as JobsRouteImport } from './routes/jobs'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PlacementsRouteImport } from './routes/placements'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminCompaniesRouteImport } from './routes/admin.companies'
+import { Route as AdminJobsRouteImport } from './routes/admin.jobs'
+import { Route as AdminStudentsRouteImport } from './routes/admin.students'
+import { Route as RecruiterIndexRouteImport } from './routes/recruiter.index'
+import { Route as RecruiterApplicantsRouteImport } from './routes/recruiter.applicants'
+import { Route as RecruiterJobsRouteImport } from './routes/recruiter.jobs'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplicationsRoute = ApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompaniesRoute = CompaniesRouteImport.update({
+  id: '/companies',
+  path: '/companies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobsRoute = JobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlacementsRoute = PlacementsRouteImport.update({
+  id: '/placements',
+  path: '/placements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCompaniesRoute = AdminCompaniesRouteImport.update({
+  id: '/admin/companies',
+  path: '/admin/companies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminJobsRoute = AdminJobsRouteImport.update({
+  id: '/admin/jobs',
+  path: '/admin/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminStudentsRoute = AdminStudentsRouteImport.update({
+  id: '/admin/students',
+  path: '/admin/students',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecruiterIndexRoute = RecruiterIndexRouteImport.update({
+  id: '/recruiter/',
+  path: '/recruiter/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecruiterApplicantsRoute = RecruiterApplicantsRouteImport.update({
+  id: '/recruiter/applicants',
+  path: '/recruiter/applicants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecruiterJobsRoute = RecruiterJobsRouteImport.update({
+  id: '/recruiter/jobs',
+  path: '/recruiter/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/applications': typeof ApplicationsRoute
+  '/companies': typeof CompaniesRoute
+  '/dashboard': typeof DashboardRoute
+  '/jobs': typeof JobsRoute
+  '/login': typeof LoginRoute
+  '/placements': typeof PlacementsRoute
+  '/profile': typeof ProfileRoute
+  '/register': typeof RegisterRoute
+  '/admin/companies': typeof AdminCompaniesRoute
+  '/admin/jobs': typeof AdminJobsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/jobs': typeof RecruiterJobsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/recruiter/': typeof RecruiterIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/applications': typeof ApplicationsRoute
+  '/companies': typeof CompaniesRoute
+  '/dashboard': typeof DashboardRoute
+  '/jobs': typeof JobsRoute
+  '/login': typeof LoginRoute
+  '/placements': typeof PlacementsRoute
+  '/profile': typeof ProfileRoute
+  '/register': typeof RegisterRoute
+  '/admin/companies': typeof AdminCompaniesRoute
+  '/admin/jobs': typeof AdminJobsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/jobs': typeof RecruiterJobsRoute
+  '/admin': typeof AdminIndexRoute
+  '/recruiter': typeof RecruiterIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/applications': typeof ApplicationsRoute
+  '/companies': typeof CompaniesRoute
+  '/dashboard': typeof DashboardRoute
+  '/jobs': typeof JobsRoute
+  '/login': typeof LoginRoute
+  '/placements': typeof PlacementsRoute
+  '/profile': typeof ProfileRoute
+  '/register': typeof RegisterRoute
+  '/admin/companies': typeof AdminCompaniesRoute
+  '/admin/jobs': typeof AdminJobsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/jobs': typeof RecruiterJobsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/recruiter/': typeof RecruiterIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/applications'
+    | '/companies'
+    | '/dashboard'
+    | '/jobs'
+    | '/login'
+    | '/placements'
+    | '/profile'
+    | '/register'
+    | '/admin/companies'
+    | '/admin/jobs'
+    | '/admin/students'
+    | '/recruiter/applicants'
+    | '/recruiter/jobs'
+    | '/admin/'
+    | '/recruiter/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/applications'
+    | '/companies'
+    | '/dashboard'
+    | '/jobs'
+    | '/login'
+    | '/placements'
+    | '/profile'
+    | '/register'
+    | '/admin/companies'
+    | '/admin/jobs'
+    | '/admin/students'
+    | '/recruiter/applicants'
+    | '/recruiter/jobs'
+    | '/admin'
+    | '/recruiter'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/applications'
+    | '/companies'
+    | '/dashboard'
+    | '/jobs'
+    | '/login'
+    | '/placements'
+    | '/profile'
+    | '/register'
+    | '/admin/companies'
+    | '/admin/jobs'
+    | '/admin/students'
+    | '/recruiter/applicants'
+    | '/recruiter/jobs'
+    | '/admin/'
+    | '/recruiter/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ApplicationsRoute: typeof ApplicationsRoute
+  CompaniesRoute: typeof CompaniesRoute
+  DashboardRoute: typeof DashboardRoute
+  JobsRoute: typeof JobsRoute
+  LoginRoute: typeof LoginRoute
+  PlacementsRoute: typeof PlacementsRoute
+  ProfileRoute: typeof ProfileRoute
+  RegisterRoute: typeof RegisterRoute
+  AdminCompaniesRoute: typeof AdminCompaniesRoute
+  AdminJobsRoute: typeof AdminJobsRoute
+  AdminStudentsRoute: typeof AdminStudentsRoute
+  RecruiterApplicantsRoute: typeof RecruiterApplicantsRoute
+  RecruiterJobsRoute: typeof RecruiterJobsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  RecruiterIndexRoute: typeof RecruiterIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +260,139 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/applications': {
+      id: '/applications'
+      path: '/applications'
+      fullPath: '/applications'
+      preLoaderRoute: typeof ApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/companies': {
+      id: '/companies'
+      path: '/companies'
+      fullPath: '/companies'
+      preLoaderRoute: typeof CompaniesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jobs': {
+      id: '/jobs'
+      path: '/jobs'
+      fullPath: '/jobs'
+      preLoaderRoute: typeof JobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/placements': {
+      id: '/placements'
+      path: '/placements'
+      fullPath: '/placements'
+      preLoaderRoute: typeof PlacementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/companies': {
+      id: '/admin/companies'
+      path: '/admin/companies'
+      fullPath: '/admin/companies'
+      preLoaderRoute: typeof AdminCompaniesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/jobs': {
+      id: '/admin/jobs'
+      path: '/admin/jobs'
+      fullPath: '/admin/jobs'
+      preLoaderRoute: typeof AdminJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/students': {
+      id: '/admin/students'
+      path: '/admin/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AdminStudentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recruiter/': {
+      id: '/recruiter/'
+      path: '/recruiter'
+      fullPath: '/recruiter/'
+      preLoaderRoute: typeof RecruiterIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recruiter/applicants': {
+      id: '/recruiter/applicants'
+      path: '/recruiter/applicants'
+      fullPath: '/recruiter/applicants'
+      preLoaderRoute: typeof RecruiterApplicantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recruiter/jobs': {
+      id: '/recruiter/jobs'
+      path: '/recruiter/jobs'
+      fullPath: '/recruiter/jobs'
+      preLoaderRoute: typeof RecruiterJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ApplicationsRoute: ApplicationsRoute,
+  CompaniesRoute: CompaniesRoute,
+  DashboardRoute: DashboardRoute,
+  JobsRoute: JobsRoute,
+  LoginRoute: LoginRoute,
+  PlacementsRoute: PlacementsRoute,
+  ProfileRoute: ProfileRoute,
+  RegisterRoute: RegisterRoute,
+  AdminCompaniesRoute: AdminCompaniesRoute,
+  AdminJobsRoute: AdminJobsRoute,
+  AdminStudentsRoute: AdminStudentsRoute,
+  RecruiterApplicantsRoute: RecruiterApplicantsRoute,
+  RecruiterJobsRoute: RecruiterJobsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  RecruiterIndexRoute: RecruiterIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
