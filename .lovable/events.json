@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.candidate_shortlisted": {
+      "event_schema_version": 1,
+      "description": "A recruiter shortlisted an applicant.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "company",
+          "branch"
+        ],
+        "type": "object"
+      }
+    },
+    "project.job_application_submitted": {
+      "event_schema_version": 1,
+      "description": "A student successfully applied to a job.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "type": "string"
+          },
+          "job_type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "company",
+          "job_type"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

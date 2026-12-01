@@ -8,7 +8,7 @@ function usePlacementState() {
  const [companies, setCompanies] = useState<Company[]>(initialCompanies);
  const [applications, setApplications] = useState<Application[]>(initialApplications);
  const [candidateStatuses, setCandidateStatuses] = useState<Record<string, ApplicationStatus>>({ SP2023001: 'Under review', SP2023002: 'Shortlisted', SP2023003: 'Under review', SP2023004: 'Interview scheduled' });
- const apply = (jobId: number) => { if (applications.some(a => a.jobId === jobId)) return; setApplications(prev => [...prev, { id: Date.now(), jobId, status: 'Applied', date: 'Dec 01, 2026', interview: 'Not scheduled' }]); toast.success('Application submitted successfully'); };
+ const apply = (jobId: number) => { if (applications.some(a => a.jobId === jobId)) return; setApplications(prev => [...prev, { id: Date.now(), jobId, status: 'Applied', date: 'Dec 01, 2026', interview: 'Not scheduled' }]); const job = jobs.find(j => j.id === jobId); window.__lovableEvents?.track?.('project.job_application_submitted', { company: job?.company ?? 'unknown', job_type: job?.type ?? 'unknown' }); toast.success('Application submitted successfully'); };
  return { role, setRole, profile, setProfile, jobs, setJobs, companies, setCompanies, applications, setApplications, apply, candidateStatuses, setCandidateStatuses };
 }
 type Store = ReturnType<typeof usePlacementState>;
