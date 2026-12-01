@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Frontend demonstration
+- Keep placement data and uploaded resume files in the root PlacementProvider's in-memory state; no persistence or real authentication is added until explicitly requested.
+- Use shared candidate application records for student tracking, admin review, recruiter shortlisting, and interviews so changes read back consistently across views.
+- Use un-nested job detail routes alongside the jobs listing so the list does not swallow detail pages.
