@@ -8,6 +8,7 @@ function usePlacementState() {
  const [jobs, setJobs] = useState<Job[]>(initialJobs);
  const [companies, setCompanies] = useState<Company[]>(initialCompanies);
  const [candidateApplications, setCandidateApplications] = useState<CandidateApplication[]>(initialCandidateApplications);
+ const [candidateStatuses, setCandidateStatuses] = useState<Record<string, string>>({});
  const applications = candidateApplications.filter(a => a.studentId === 'SP2023001');
  const [resumeFile, setResumeFile] = useState<File | null>(null);
  const [resumeUrl, setResumeUrl] = useState('');
@@ -16,7 +17,7 @@ function usePlacementState() {
  const removeResume = () => { setResumeFile(null); setProfile(p => ({ ...p, resume: '' })); toast.success('Resume removed'); };
  const updateApplication = (id: number, status: ApplicationStatus, interview?: string) => setCandidateApplications(prev => prev.map(a => a.id === id ? { ...a, status, interview: interview ?? (status === 'Interview scheduled' ? a.interview : 'Not scheduled') } : a));
  const apply = (jobId: number) => { const job = jobs.find(j => j.id === jobId); if (!job || applications.some(a => a.jobId === jobId)) return; if (!eligibleForJob(job, profile)) { toast.error('Your academic details do not meet this job’s eligibility requirements.'); return; } setCandidateApplications(prev => prev.some(a => a.studentId === 'SP2023001' && a.jobId === jobId) ? prev : [...prev, { id: Date.now(), studentId: 'SP2023001', jobId, status: 'Applied', date: 'Dec 01, 2026', interview: 'Not scheduled' }]); window.__lovableEvents?.track?.('project.job_application_submitted', { company: job.company, job_type: job.type }); toast.success('Application submitted successfully'); };
- return { role, setRole, profile, setProfile, jobs, setJobs, companies, setCompanies, applications, apply, candidateApplications, updateApplication, resumeFile, resumeUrl, uploadResume, removeResume };
+ return { role, setRole, profile, setProfile, jobs, setJobs, companies, setCompanies, applications, apply, candidateApplications, updateApplication, candidateStatuses, setCandidateStatuses, resumeFile, resumeUrl, uploadResume, removeResume };
 }
 type Store = ReturnType<typeof usePlacementState>;
 const PlacementContext = createContext<Store | null>(null);

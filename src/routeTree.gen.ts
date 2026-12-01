@@ -14,17 +14,24 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApplicationsRouteImport } from './routes/applications'
 import { Route as CompaniesRouteImport } from './routes/companies'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as InterviewsRouteImport } from './routes/interviews'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PlacementsRouteImport } from './routes/placements'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminApplicationsRouteImport } from './routes/admin.applications'
 import { Route as AdminCompaniesRouteImport } from './routes/admin.companies'
+import { Route as AdminInterviewsRouteImport } from './routes/admin.interviews'
 import { Route as AdminJobsRouteImport } from './routes/admin.jobs'
+import { Route as AdminStatisticsRouteImport } from './routes/admin.statistics'
 import { Route as AdminStudentsRouteImport } from './routes/admin.students'
+import { Route as JobsJobIdRouteImport } from './routes/jobs.$jobId'
 import { Route as RecruiterIndexRouteImport } from './routes/recruiter.index'
 import { Route as RecruiterApplicantsRouteImport } from './routes/recruiter.applicants'
+import { Route as RecruiterInterviewsRouteImport } from './routes/recruiter.interviews'
 import { Route as RecruiterJobsRouteImport } from './routes/recruiter.jobs'
 
 const IndexRoute = IndexRouteImport.update({
@@ -52,6 +59,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InterviewsRoute = InterviewsRouteImport.update({
+  id: '/interviews',
+  path: '/interviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JobsRoute = JobsRouteImport.update({
   id: '/jobs',
   path: '/jobs',
@@ -77,9 +89,19 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResumeRoute = ResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminApplicationsRoute = AdminApplicationsRouteImport.update({
+  id: '/admin/applications',
+  path: '/admin/applications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminCompaniesRoute = AdminCompaniesRouteImport.update({
@@ -87,15 +109,30 @@ const AdminCompaniesRoute = AdminCompaniesRouteImport.update({
   path: '/admin/companies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminInterviewsRoute = AdminInterviewsRouteImport.update({
+  id: '/admin/interviews',
+  path: '/admin/interviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminJobsRoute = AdminJobsRouteImport.update({
   id: '/admin/jobs',
   path: '/admin/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminStatisticsRoute = AdminStatisticsRouteImport.update({
+  id: '/admin/statistics',
+  path: '/admin/statistics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminStudentsRoute = AdminStudentsRouteImport.update({
   id: '/admin/students',
   path: '/admin/students',
   getParentRoute: () => rootRouteImport,
+} as any)
+const JobsJobIdRoute = JobsJobIdRouteImport.update({
+  id: '/$jobId',
+  path: '/$jobId',
+  getParentRoute: () => JobsRoute,
 } as any)
 const RecruiterIndexRoute = RecruiterIndexRouteImport.update({
   id: '/recruiter/',
@@ -105,6 +142,11 @@ const RecruiterIndexRoute = RecruiterIndexRouteImport.update({
 const RecruiterApplicantsRoute = RecruiterApplicantsRouteImport.update({
   id: '/recruiter/applicants',
   path: '/recruiter/applicants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecruiterInterviewsRoute = RecruiterInterviewsRouteImport.update({
+  id: '/recruiter/interviews',
+  path: '/recruiter/interviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecruiterJobsRoute = RecruiterJobsRouteImport.update({
@@ -119,15 +161,22 @@ export interface FileRoutesByFullPath {
   '/applications': typeof ApplicationsRoute
   '/companies': typeof CompaniesRoute
   '/dashboard': typeof DashboardRoute
-  '/jobs': typeof JobsRoute
+  '/interviews': typeof InterviewsRoute
+  '/jobs': typeof JobsRouteWithChildren
   '/login': typeof LoginRoute
   '/placements': typeof PlacementsRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
+  '/resume': typeof ResumeRoute
+  '/admin/applications': typeof AdminApplicationsRoute
   '/admin/companies': typeof AdminCompaniesRoute
+  '/admin/interviews': typeof AdminInterviewsRoute
   '/admin/jobs': typeof AdminJobsRoute
+  '/admin/statistics': typeof AdminStatisticsRoute
   '/admin/students': typeof AdminStudentsRoute
+  '/jobs/$jobId': typeof JobsJobIdRoute
   '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/interviews': typeof RecruiterInterviewsRoute
   '/recruiter/jobs': typeof RecruiterJobsRoute
   '/admin/': typeof AdminIndexRoute
   '/recruiter/': typeof RecruiterIndexRoute
@@ -138,15 +187,22 @@ export interface FileRoutesByTo {
   '/applications': typeof ApplicationsRoute
   '/companies': typeof CompaniesRoute
   '/dashboard': typeof DashboardRoute
-  '/jobs': typeof JobsRoute
+  '/interviews': typeof InterviewsRoute
+  '/jobs': typeof JobsRouteWithChildren
   '/login': typeof LoginRoute
   '/placements': typeof PlacementsRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
+  '/resume': typeof ResumeRoute
+  '/admin/applications': typeof AdminApplicationsRoute
   '/admin/companies': typeof AdminCompaniesRoute
+  '/admin/interviews': typeof AdminInterviewsRoute
   '/admin/jobs': typeof AdminJobsRoute
+  '/admin/statistics': typeof AdminStatisticsRoute
   '/admin/students': typeof AdminStudentsRoute
+  '/jobs/$jobId': typeof JobsJobIdRoute
   '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/interviews': typeof RecruiterInterviewsRoute
   '/recruiter/jobs': typeof RecruiterJobsRoute
   '/admin': typeof AdminIndexRoute
   '/recruiter': typeof RecruiterIndexRoute
@@ -158,15 +214,22 @@ export interface FileRoutesById {
   '/applications': typeof ApplicationsRoute
   '/companies': typeof CompaniesRoute
   '/dashboard': typeof DashboardRoute
-  '/jobs': typeof JobsRoute
+  '/interviews': typeof InterviewsRoute
+  '/jobs': typeof JobsRouteWithChildren
   '/login': typeof LoginRoute
   '/placements': typeof PlacementsRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
+  '/resume': typeof ResumeRoute
+  '/admin/applications': typeof AdminApplicationsRoute
   '/admin/companies': typeof AdminCompaniesRoute
+  '/admin/interviews': typeof AdminInterviewsRoute
   '/admin/jobs': typeof AdminJobsRoute
+  '/admin/statistics': typeof AdminStatisticsRoute
   '/admin/students': typeof AdminStudentsRoute
+  '/jobs/$jobId': typeof JobsJobIdRoute
   '/recruiter/applicants': typeof RecruiterApplicantsRoute
+  '/recruiter/interviews': typeof RecruiterInterviewsRoute
   '/recruiter/jobs': typeof RecruiterJobsRoute
   '/admin/': typeof AdminIndexRoute
   '/recruiter/': typeof RecruiterIndexRoute
@@ -179,15 +242,22 @@ export interface FileRouteTypes {
     | '/applications'
     | '/companies'
     | '/dashboard'
+    | '/interviews'
     | '/jobs'
     | '/login'
     | '/placements'
     | '/profile'
     | '/register'
+    | '/resume'
+    | '/admin/applications'
     | '/admin/companies'
+    | '/admin/interviews'
     | '/admin/jobs'
+    | '/admin/statistics'
     | '/admin/students'
+    | '/jobs/$jobId'
     | '/recruiter/applicants'
+    | '/recruiter/interviews'
     | '/recruiter/jobs'
     | '/admin/'
     | '/recruiter/'
@@ -198,15 +268,22 @@ export interface FileRouteTypes {
     | '/applications'
     | '/companies'
     | '/dashboard'
+    | '/interviews'
     | '/jobs'
     | '/login'
     | '/placements'
     | '/profile'
     | '/register'
+    | '/resume'
+    | '/admin/applications'
     | '/admin/companies'
+    | '/admin/interviews'
     | '/admin/jobs'
+    | '/admin/statistics'
     | '/admin/students'
+    | '/jobs/$jobId'
     | '/recruiter/applicants'
+    | '/recruiter/interviews'
     | '/recruiter/jobs'
     | '/admin'
     | '/recruiter'
@@ -217,15 +294,22 @@ export interface FileRouteTypes {
     | '/applications'
     | '/companies'
     | '/dashboard'
+    | '/interviews'
     | '/jobs'
     | '/login'
     | '/placements'
     | '/profile'
     | '/register'
+    | '/resume'
+    | '/admin/applications'
     | '/admin/companies'
+    | '/admin/interviews'
     | '/admin/jobs'
+    | '/admin/statistics'
     | '/admin/students'
+    | '/jobs/$jobId'
     | '/recruiter/applicants'
+    | '/recruiter/interviews'
     | '/recruiter/jobs'
     | '/admin/'
     | '/recruiter/'
@@ -237,15 +321,21 @@ export interface RootRouteChildren {
   ApplicationsRoute: typeof ApplicationsRoute
   CompaniesRoute: typeof CompaniesRoute
   DashboardRoute: typeof DashboardRoute
-  JobsRoute: typeof JobsRoute
+  InterviewsRoute: typeof InterviewsRoute
+  JobsRoute: typeof JobsRouteWithChildren
   LoginRoute: typeof LoginRoute
   PlacementsRoute: typeof PlacementsRoute
   ProfileRoute: typeof ProfileRoute
   RegisterRoute: typeof RegisterRoute
+  ResumeRoute: typeof ResumeRoute
+  AdminApplicationsRoute: typeof AdminApplicationsRoute
   AdminCompaniesRoute: typeof AdminCompaniesRoute
+  AdminInterviewsRoute: typeof AdminInterviewsRoute
   AdminJobsRoute: typeof AdminJobsRoute
+  AdminStatisticsRoute: typeof AdminStatisticsRoute
   AdminStudentsRoute: typeof AdminStudentsRoute
   RecruiterApplicantsRoute: typeof RecruiterApplicantsRoute
+  RecruiterInterviewsRoute: typeof RecruiterInterviewsRoute
   RecruiterJobsRoute: typeof RecruiterJobsRoute
   AdminIndexRoute: typeof AdminIndexRoute
   RecruiterIndexRoute: typeof RecruiterIndexRoute
@@ -288,6 +378,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/interviews': {
+      id: '/interviews'
+      path: '/interviews'
+      fullPath: '/interviews'
+      preLoaderRoute: typeof InterviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jobs': {
       id: '/jobs'
       path: '/jobs'
@@ -323,11 +420,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resume': {
+      id: '/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof ResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/admin'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/applications': {
+      id: '/admin/applications'
+      path: '/admin/applications'
+      fullPath: '/admin/applications'
+      preLoaderRoute: typeof AdminApplicationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/companies': {
@@ -337,11 +448,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCompaniesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/interviews': {
+      id: '/admin/interviews'
+      path: '/admin/interviews'
+      fullPath: '/admin/interviews'
+      preLoaderRoute: typeof AdminInterviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/jobs': {
       id: '/admin/jobs'
       path: '/admin/jobs'
       fullPath: '/admin/jobs'
       preLoaderRoute: typeof AdminJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/statistics': {
+      id: '/admin/statistics'
+      path: '/admin/statistics'
+      fullPath: '/admin/statistics'
+      preLoaderRoute: typeof AdminStatisticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/students': {
@@ -350,6 +475,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/students'
       preLoaderRoute: typeof AdminStudentsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/jobs/$jobId': {
+      id: '/jobs/$jobId'
+      path: '/$jobId'
+      fullPath: '/jobs/$jobId'
+      preLoaderRoute: typeof JobsJobIdRouteImport
+      parentRoute: typeof JobsRoute
     }
     '/recruiter/': {
       id: '/recruiter/'
@@ -365,6 +497,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecruiterApplicantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recruiter/interviews': {
+      id: '/recruiter/interviews'
+      path: '/recruiter/interviews'
+      fullPath: '/recruiter/interviews'
+      preLoaderRoute: typeof RecruiterInterviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recruiter/jobs': {
       id: '/recruiter/jobs'
       path: '/recruiter/jobs'
@@ -375,21 +514,37 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface JobsRouteChildren {
+  JobsJobIdRoute: typeof JobsJobIdRoute
+}
+
+const JobsRouteChildren: JobsRouteChildren = {
+  JobsJobIdRoute: JobsJobIdRoute,
+}
+
+const JobsRouteWithChildren = JobsRoute._addFileChildren(JobsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ApplicationsRoute: ApplicationsRoute,
   CompaniesRoute: CompaniesRoute,
   DashboardRoute: DashboardRoute,
-  JobsRoute: JobsRoute,
+  InterviewsRoute: InterviewsRoute,
+  JobsRoute: JobsRouteWithChildren,
   LoginRoute: LoginRoute,
   PlacementsRoute: PlacementsRoute,
   ProfileRoute: ProfileRoute,
   RegisterRoute: RegisterRoute,
+  ResumeRoute: ResumeRoute,
+  AdminApplicationsRoute: AdminApplicationsRoute,
   AdminCompaniesRoute: AdminCompaniesRoute,
+  AdminInterviewsRoute: AdminInterviewsRoute,
   AdminJobsRoute: AdminJobsRoute,
+  AdminStatisticsRoute: AdminStatisticsRoute,
   AdminStudentsRoute: AdminStudentsRoute,
   RecruiterApplicantsRoute: RecruiterApplicantsRoute,
+  RecruiterInterviewsRoute: RecruiterInterviewsRoute,
   RecruiterJobsRoute: RecruiterJobsRoute,
   AdminIndexRoute: AdminIndexRoute,
   RecruiterIndexRoute: RecruiterIndexRoute,
